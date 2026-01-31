@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  # Test without GPU
+  gpu-tester-no-gpu:
+    build: .
+    ports:
+      - "3001:3000"
+    environment:
+      - PORT=3000
+    volumes:
+      - ./reports-no-gpu:/app/reports
+
+  # Test with GPU passthrough
+  gpu-tester-with-gpu:
+    build: .
+    ports:
+      - "3002:3000"
+    environment:
+      - PORT=3000
+    devices:
+      - /dev/dri:/dev/dri
+    volumes:
+      - ./reports-with-gpu:/app/reports
+
+  # Test with specific Chrome options
+  gpu-tester-custom:
+    build: .
+    ports:
+      - "3003:3000"
+    environment:
+      - PORT=3000
+      - PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
+    devices:
+      - /dev/dri:/dev/dri
+    volumes:
+      - ./reports-chromium:/app/reports
